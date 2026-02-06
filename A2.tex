@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\lstdefinestyle{py}{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue!70!black},
+    stringstyle=\color{green!40!black},
+    commentstyle=\color{gray!80!black},
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    tabsize=4
+}
+
+\title{Exercise 1: Link Prediction with GNNs and Node2Vec}
+\author{Vansh}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section*{Part A: Problem Setup and Data Preparation}
+
+\subsection*{A1. Link Prediction Task}
+Given a graph $G=(V,E)$, the target is to predict whether an undirected edge exists between
+two nodes $(u,v)$. The implemented pipeline constructs binary labels:
+\[
+f(u,v)\in\{0,1\},
+\]
+where $1$ is a true edge (positive sample) and $0$ is a non-edge (negative sample).
+
+For Citeseer, node features from the Planetoid dataset are kept as input attributes. The
+training graph used for message passing contains only the training positive edges.
+
+\subsection*{A2. Train/Validation/Test Split and Negative Sampling}
+The implementation uses the following steps:
+\begin{enumerate}
+    \item Load Citeseer and convert edges to a unique undirected set (remove self-loops, enforce $u<v$).
+    \item Randomly split positive edges into train/validation/test with ratios
+    $0.8/0.1/0.1$ (seeded for reproducibility).
+    \item Build the message-passing graph from \textbf{train positives only}.
+    \item Sample an equal number of negatives for each split using rejection sampling:
+    candidate pairs are uniformly sampled node pairs $(u,v)$ with $u\neq v$ and kept only if
+    they are not real edges in the full graph.
+\end{enumerate}
+
+\paragraph{Data leakage avoidance.}
+Leakage is prevented by design:
+\begin{itemize}
+    \item Validation and test positive edges are removed from the training graph.
+    \item Negative edges are sampled against the full set of true edges, so no negative is actually positive.
+    \item Negative sets are kept disjoint across train/validation/test.
+    \item Sanity checks assert split disjointness and non-overlap constraints.
+\end{itemize}
+
+\subsection*{Implementation Notes}
+The script \texttt{exercise1\_partA.py} is written in a simple style and provides:
+\begin{itemize}
+    \item a main helper \texttt{prepare\_split(...)} to build train/val/test data,
+    \item balanced positive/negative labels for each split,
+    \item simple leakage checks with \texttt{assert} statements,
+    \item CLI for saving tensors to \texttt{data/citeseer\_link\_pred\_split.pt}.
+\end{itemize}
+
+\section*{Appendix: Code}
+\lstset{style=py}
+\lstinputlisting{exercise1_partA.py}
+
+\end{document}
