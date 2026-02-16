@@ -6,6 +6,7 @@
 \usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{listings}
+\usepackage{amsmath}
 
 \lstdefinestyle{py}{
     language=Python,
@@ -69,8 +70,201 @@ The script \texttt{exercise1\_partA.py} is written in a simple style and provide
     \item CLI for saving tensors to \texttt{data/citeseer\_link\_pred\_split.pt}.
 \end{itemize}
 
+\section*{Part B: GNN-based Link Prediction}
+
+\subsection*{B1. Encoder}
+We implement a 2-layer GCN encoder:
+\[
+\mathbf{z}_v = \mathrm{GNN}(v),
+\]
+where node embeddings are produced by two \texttt{GCNConv} layers with a ReLU nonlinearity
+between layers:
+\[
+\mathbf{H}^{(1)} = \mathrm{ReLU}(\mathrm{GCNConv}(\mathbf{X}, \mathbf{A})),\quad
+\mathbf{Z} = \mathrm{GCNConv}(\mathbf{H}^{(1)}, \mathbf{A}).
+\]
+Hyperparameters used:
+\begin{itemize}
+    \item \texttt{gnn\_hidden\_channels} $=64$,
+    \item \texttt{emb\_dim} $=64$,
+    \item message-passing graph: train positive edges only (from Part A split),
+    \item no dropout, no normalization, no residual layers.
+\end{itemize}
+
+\subsection*{B2. Decoder}
+We use an MLP decoder (not dot product). For a node pair $(u,v)$:
+\[
+\hat{y}_{uv} = \mathrm{MLP}([\mathbf{z}_u \,\|\, \mathbf{z}_v]),
+\]
+where $[\cdot\|\cdot]$ is concatenation and \(\hat{y}_{uv}\) is a link logit.
+Decoder architecture:
+\begin{itemize}
+    \item input dimension $2\times 64=128$,
+    \item \texttt{Linear(128, 64)} $\rightarrow$ ReLU $\rightarrow$ \texttt{Linear(64, 1)}.
+\end{itemize}
+
+\subsection*{B3. Training and Evaluation}
+Training setup:
+\begin{itemize}
+    \item loss: \texttt{BCEWithLogitsLoss},
+    \item optimizer: Adam, learning rate \(0.01\), weight decay \(5\times 10^{-4}\),
+    \item epochs: \(200\),
+    \item random seeds: \(42,43,44\),
+    \item model selection: checkpoint with best validation AUC.
+\end{itemize}
+
+Metrics reported (AUC and AP, averaged over 3 seeds):
+\begin{itemize}
+    \item Validation AUC: \(0.7567 \pm 0.0094\),
+    \item Validation AP: \(0.7647 \pm 0.0140\),
+    \item Test AUC: \(0.7563 \pm 0.0034\),
+    \item Test AP: \(0.7665 \pm 0.0140\).
+\end{itemize}
+
+\section*{Part C: Node2Vec Baseline and Sensitivity}
+
+All sweep groups completed (\(5/5\)). Node2Vec and GNN were evaluated on the same split protocol.
+
+\subsection*{C1. Node2Vec Embeddings}
+Node2Vec embeddings were trained on the training graph (train positives only, test edges removed by
+the split in Part A). We used a manual Node2Vec implementation with skip-gram.
+\begin{itemize}
+    \item default config used for baseline comparison:
+    \texttt{embedding\_dim}=64, \texttt{walk\_length}=20,
+    \texttt{num\_walks\_per\_node}=5, \texttt{p}=1.0, \texttt{q}=1.0
+    \item best config from sweeps:
+    \texttt{embedding\_dim}=64, \texttt{walk\_length}=40,
+    \texttt{num\_walks\_per\_node}=5, \texttt{p}=1.0, \texttt{q}=1.0
+\end{itemize}
+
+\subsection*{C2. Link Decoder}
+For Node2Vec, we used the same decoder family as Part B: an MLP over concatenated endpoint
+embeddings \([\mathbf{z}_u \| \mathbf{z}_v]\), with architecture
+\texttt{Linear(128,64)}\(\rightarrow\)ReLU\(\rightarrow\)\texttt{Linear(64,1)}.
+Training uses \texttt{BCEWithLogitsLoss} with Adam, and metrics are averaged over seeds
+\(42,43,44\).
+
+\subsection*{C3. Comparison (Performance, Cost, Sensitivity)}
+\textbf{GNN baseline (same run used for comparison):}
+\begin{itemize}
+    \item test AUC \(=0.7563\), test AP \(=0.7665\), train time \(=4.60\) s/seed (mean)
+\end{itemize}
+
+\textbf{Node2Vec (default config):}
+\begin{itemize}
+    \item test AUC \(=0.7140\), test AP \(=0.7860\), train time \(=27.95\) s/seed (mean)
+    \item delta vs GNN: AUC \(-0.0423\), AP \(+0.0194\), runtime ratio \(6.08\times\)
+\end{itemize}
+
+\textbf{Node2Vec (best swept config):}
+\begin{itemize}
+    \item test AUC \(=0.7232\), test AP \(=0.7988\), train time \(=54.97\) s/seed (mean)
+    \item delta vs GNN: AUC \(-0.0331\), AP \(+0.0323\), runtime ratio \(11.95\times\)
+\end{itemize}
+
+\paragraph{Runtime interpretation.}
+In our implementation, Node2Vec training time is dominated by skip-gram optimization over many
+\((\text{center}, \text{context})\) pairs from random walks (\(\sim 24\text{--}25\) s out of
+\(\sim 28\) s per seed). The GNN baseline trains in \(\sim 4\text{--}6\) s per seed on the same
+Planetoid-scale graph, so end-to-end Node2Vec training is substantially slower.
+
+\paragraph{Sensitivity.}
+The most sensitive hyperparameter by test-AUC spread is \texttt{embedding\_dim}, with spread
+\(0.02056\).
+
+\paragraph{Saved outputs.}
+Detailed outputs are stored in \texttt{partC\_results.json},
+\texttt{partC\_sensitivity.csv}, and plots under
+\texttt{analysis\_outputs/partC\_plots/}.
+
+\section*{Part D: Improving the GNN-based Link Predictor}
+
+\subsection*{D1. Proposed Methods}
+We evaluated four GNN variants on the same Citeseer split protocol as Part B, averaged over
+seeds \(42,43,44\):
+\begin{itemize}
+    \item \textbf{baseline\_gcn}: 2-layer GCN (original Part B setup),
+    \item \textbf{gcn\_dropout}: GCN + feature dropout (\(p=0.3\)) + edge dropout (\(p=0.1\)),
+    \item \textbf{graphsage\_dropout}: GraphSAGE + feature/edge dropout,
+    \item \textbf{gat\_multihead}: 2-layer GAT with 4 attention heads (first layer), dropout \(0.4\).
+\end{itemize}
+All methods use the same MLP decoder family as Part B:
+\texttt{Linear(128,64)}\(\rightarrow\)ReLU\(\rightarrow\)\texttt{Linear(64,1)}.
+
+\subsection*{D2. Experimental Findings}
+Results from \texttt{analysis\_outputs/partB\_improvements.json}:
+\begin{itemize}
+    \item \textbf{baseline\_gcn}: test AUC \(=0.7553\pm0.0044\), test AP \(=0.7656\pm0.0135\), time \(=3.89\) s/seed.
+    \item \textbf{gcn\_dropout}: test AUC \(=0.8089\pm0.0085\), test AP \(=0.8211\pm0.0063\), time \(=3.79\) s/seed.
+    \item \textbf{graphsage\_dropout}: test AUC \(=0.7452\pm0.0089\), test AP \(=0.7434\pm0.0123\), time \(=9.61\) s/seed.
+    \item \textbf{gat\_multihead}: test AUC \(=0.8671\pm0.0016\), test AP \(=0.8789\pm0.0025\), time \(=12.54\) s/seed.
+\end{itemize}
+
+Relative to baseline GCN:
+\begin{itemize}
+    \item \textbf{gcn\_dropout}: \(\Delta\)AUC \(=+0.0536\), \(\Delta\)AP \(=+0.0555\), runtime ratio \(=0.97\times\).
+    \item \textbf{gat\_multihead}: \(\Delta\)AUC \(=+0.1118\), \(\Delta\)AP \(=+0.1134\), runtime ratio \(=3.22\times\).
+    \item \textbf{graphsage\_dropout}: \(\Delta\)AUC \(=-0.0101\), \(\Delta\)AP \(=-0.0221\), runtime ratio \(=2.47\times\).
+\end{itemize}
+
+\subsection*{D3. Why These Findings Make Sense and What We Infer}
+\textbf{Explanation.}
+\begin{itemize}
+    \item Dropout + edge dropout improves GCN generalization by reducing overfitting to specific
+    local neighborhoods and preventing co-adaptation of features.
+    \item Multi-head attention in GAT likely helps by weighting informative neighbors more heavily
+    and suppressing noisier ones, improving link scoring quality.
+    \item GraphSAGE (with this hyperparameter setting) underperforms, suggesting its aggregation
+    and tuning were less aligned with this split/task than GCN/GAT.
+\end{itemize}
+
+\textbf{Inference.}
+\begin{itemize}
+    \item If maximizing predictive quality is the priority, \textbf{GAT} is best.
+    \item If runtime and quality are both important, \textbf{GCN + dropout} is the best tradeoff
+    (large gain with essentially no extra cost).
+\end{itemize}
+
+\subsection*{D4. Homophily Check on Citeseer}
+Yes, Citeseer is highly homophilic in this setup. Using
+\texttt{homophilic\_test.py}, we measured:
+\begin{itemize}
+    \item edge homophily \(h_{\text{edge}} = 0.7355\),
+    \item random-class baseline \(h_{\text{rand}} = 0.1779\).
+\end{itemize}
+Since \(h_{\text{edge}} \gg h_{\text{rand}}\) (\(\approx 4.13\times\)), connected nodes are much
+more likely to share labels than chance, which is consistent with why message-passing GNNs perform
+strongly here.
+
+\subsection*{D5. Homophily-score Integration Ablation}
+We tested whether adding a node-level homophily score improves link prediction. The score was
+computed from the \emph{training graph only} (leakage-safe), using average cosine similarity between
+a node's features and its training neighbors, then normalized to \([0,1]\). For each node pair
+\((u,v)\), we concatenated the scalar score to node embeddings before decoding.
+
+This produced two extra models:
+\begin{itemize}
+    \item \textbf{gcn\_dropout\_hscore}: \textbf{gcn\_dropout} + homophily score feature,
+    \item \textbf{gat\_multihead\_hscore}: \textbf{gat\_multihead} + homophily score feature.
+\end{itemize}
+
+Results (\texttt{analysis\_outputs/partB\_improvements\_hscore.json}, seeds \(42,43,44\)):
+\begin{itemize}
+    \item \textbf{gcn\_dropout}: test AUC \(=0.8145\), test AP \(=0.8277\)
+    \item \textbf{gcn\_dropout\_hscore}: test AUC \(=0.7976\), test AP \(=0.8133\)
+    \item change from adding score: \(\Delta\)AUC \(=-0.0169\), \(\Delta\)AP \(=-0.0144\)
+    \item \textbf{gat\_multihead}: test AUC \(=0.8671\), test AP \(=0.8790\)
+    \item \textbf{gat\_multihead\_hscore}: test AUC \(=0.8553\), test AP \(=0.8604\)
+    \item change from adding score: \(\Delta\)AUC \(=-0.0117\), \(\Delta\)AP \(=-0.0187\)
+\end{itemize}
+
+\paragraph{Explanation.}
+This score is feature-similarity based and may be too coarse/redundant with embeddings already
+learned by GCN/GAT, so it likely adds noisy bias rather than new useful signal.
+
 \section*{Appendix: Code}
 \lstset{style=py}
-\lstinputlisting{exercise1_partA.py}
+\subsection*{A.1 \texttt{exercise1\_partC\_appendix.py} (comments removed)}
+\lstinputlisting{exercise1_partC_appendix.py}
 
 \end{document}

@@ -10,6 +10,23 @@ from torch_geometric.datasets import Planetoid
 from torch_geometric.utils import remove_self_loops, to_undirected
 
 
+def _enable_torch_load_compat() -> None:
+    """Keep torch_geometric dataset loading working on PyTorch 2.6+."""
+    original_torch_load = torch.load
+
+    def torch_load_compat(*args, **kwargs):
+        if "weights_only" not in kwargs:
+            kwargs["weights_only"] = False
+        loaded = original_torch_load(*args, **kwargs)
+        if isinstance(loaded, dict) and "data" in loaded and "slices" in loaded:
+            return loaded["data"], loaded["slices"]
+        if isinstance(loaded, (list, tuple)) and len(loaded) >= 2:
+            return loaded[0], loaded[1]
+        return loaded
+
+    torch.load = torch_load_compat
+
+
 def get_unique_undirected_edges(edge_index):
     edges = set()
     row, col = edge_index
@@ -63,8 +80,11 @@ def make_labels(pos_edges, neg_edges):
 
 
 def prepare_split(root="data/Planetoid", train_ratio=0.8, val_ratio=0.1, seed=42):
+    _enable_torch_load_compat()
     dataset = Planetoid(root=root, name="Citeseer")
     data = dataset[0]
+    if isinstance(data, dict):
+        data = Data.from_dict(data)
 
     edge_index, _ = remove_self_loops(data.edge_index)
     edge_index = to_undirected(edge_index, num_nodes=data.num_nodes)

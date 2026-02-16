@@ -1,0 +1,1538 @@
+{
+  "setup": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "root": "data/Planetoid",
+    "train_ratio": 0.8,
+    "val_ratio": 0.1,
+    "test_ratio": 0.09999999999999995,
+    "device": "mps",
+    "decoder": {
+      "hidden_dim": 64,
+      "epochs": 50,
+      "lr": 0.01,
+      "weight_decay": 0.0005
+    },
+    "node2vec_defaults": {
+      "embedding_dim": 64,
+      "walk_length": 20,
+      "num_walks_per_node": 5,
+      "p": 1.0,
+      "q": 1.0,
+      "window_size": 3,
+      "num_negatives": 5,
+      "negative_sampling_power": 0.75,
+      "epochs": 5,
+      "batch_size": 512,
+      "lr": 0.01
+    }
+  },
+  "node2vec_default": {
+    "config": {
+      "emb_dim": 64,
+      "walk_length": 20,
+      "num_walks_per_node": 5,
+      "p": 1.0,
+      "q": 1.0
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "val_auc": 0.73920057964014,
+        "val_ap": 0.808919989912707,
+        "test_auc": 0.7259781855955678,
+        "test_ap": 0.7988949621123138,
+        "train_seconds": 28.138471792,
+        "num_walks": 16635,
+        "num_pairs": 1623240,
+        "stage_times": {
+          "split": 0.09074220900000007,
+          "adj": 0.00202608400000015,
+          "walk_gen": 2.681099459,
+          "pair_build": 0.4467308750000001,
+          "neg_dist": 0.03255112500000035,
+          "skipgram": 24.593818084,
+          "decoder": 0.2914949160000013,
+          "total": 28.138471792
+        },
+        "cache_hits": {
+          "split": false,
+          "adj": false,
+          "walks": false,
+          "pairs": false,
+          "neg_dist": false
+        }
+      },
+      {
+        "seed": 43,
+        "val_auc": 0.7389687235841081,
+        "val_ap": 0.7974977029519887,
+        "test_auc": 0.7014225530932594,
+        "test_ap": 0.7658355755034294,
+        "train_seconds": 27.757280417,
+        "num_walks": 16635,
+        "num_pairs": 1608660,
+        "stage_times": {
+          "split": 0.08270720799999864,
+          "adj": 0.0018284169999986943,
+          "walk_gen": 2.7216391249999994,
+          "pair_build": 0.44734650000000187,
+          "neg_dist": 0.028912832999999694,
+          "skipgram": 24.310915959,
+          "decoder": 0.1639192499999993,
+          "total": 27.757280417
+        },
+        "cache_hits": {
+          "split": false,
+          "adj": false,
+          "walks": false,
+          "pairs": false,
+          "neg_dist": false
+        }
+      },
+      {
+        "seed": 44,
+        "val_auc": 0.7286752807631929,
+        "val_ap": 0.813250018335445,
+        "test_auc": 0.7145996845183133,
+        "test_ap": 0.7931296122586033,
+        "train_seconds": 27.966192834000005,
+        "num_walks": 16635,
+        "num_pairs": 1609740,
+        "stage_times": {
+          "split": 0.03608583400000498,
+          "adj": 0.0021638329999973394,
+          "walk_gen": 2.6132588749999996,
+          "pair_build": 0.4352135419999996,
+          "neg_dist": 0.028311833000003617,
+          "skipgram": 24.648125292000003,
+          "decoder": 0.20302645800001073,
+          "total": 27.966192834000005
+        },
+        "cache_hits": {
+          "split": false,
+          "adj": false,
+          "walks": false,
+          "pairs": false,
+          "neg_dist": false
+        }
+      }
+    ],
+    "aggregate": {
+      "val_auc_mean": 0.735614861329147,
+      "val_auc_std": 0.00490793732174089,
+      "val_ap_mean": 0.8065559037333804,
+      "val_ap_std": 0.006644573604700843,
+      "test_auc_mean": 0.714000141069047,
+      "test_auc_std": 0.010033755068360501,
+      "test_ap_mean": 0.7859533832914488,
+      "test_ap_std": 0.014418840854490625,
+      "train_seconds_mean": 27.953981681000002,
+      "train_seconds_std": 0.1558600874433858
+    }
+  },
+  "gnn_baseline": {
+    "config": {
+      "gnn_hidden_channels": 64,
+      "emb_dim": 64,
+      "decoder_hidden_dim": 64,
+      "lr": 0.01,
+      "weight_decay": 0.0005,
+      "epochs": 200
+    },
+    "per_seed": [
+      {
+        "seed": 42,
+        "val_auc": 0.7652698949402246,
+        "val_ap": 0.7796173162107287,
+        "test_auc": 0.751678401046476,
+        "test_ap": 0.7762427591270321,
+        "train_seconds": 5.975108292000002
+      },
+      {
+        "seed": 43,
+        "val_auc": 0.7612993599806785,
+        "val_ap": 0.768300566901396,
+        "test_auc": 0.7572570406278856,
+        "test_ap": 0.7765392721516148,
+        "train_seconds": 4.002956374999997
+      },
+      {
+        "seed": 44,
+        "val_auc": 0.7435672020287405,
+        "val_ap": 0.746032437997596,
+        "test_auc": 0.759906894429055,
+        "test_ap": 0.7467394441906251,
+        "train_seconds": 3.822412583000002
+      }
+    ],
+    "aggregate": {
+      "val_auc_mean": 0.7567121523165478,
+      "val_auc_std": 0.009435167390069266,
+      "val_ap_mean": 0.7646501070365735,
+      "val_ap_std": 0.0139518315181496,
+      "test_auc_mean": 0.7562807787011389,
+      "test_auc_std": 0.003429464617983213,
+      "test_ap_mean": 0.7665071584897573,
+      "test_ap_std": 0.013978408980818105,
+      "train_seconds_mean": 4.600159083333334,
+      "train_seconds_std": 0.9750258150487631
+    }
+  },
+  "sweeps": {
+    "embedding_dim": {
+      "x_values": [
+        64.0,
+        128.0
+      ],
+      "runs": [
+        {
+          "value": 64.0,
+          "config": {
+            "emb_dim": 64,
+            "walk_length": 20,
+            "num_walks_per_node": 5,
+            "p": 1.0,
+            "q": 1.0
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "val_auc": 0.7396449704142012,
+              "val_ap": 0.8092854217043054,
+              "test_auc": 0.7263388734995384,
+              "test_ap": 0.7991604050659955,
+              "train_seconds": 25.460579416,
+              "num_walks": 16635,
+              "num_pairs": 1623240,
+              "stage_times": {
+                "split": 2.1249999946348908e-06,
+                "adj": 3.329999884726931e-07,
+                "walk_gen": 1.0420000080557656e-06,
+                "pair_build": 1.2910000037891223e-06,
+                "neg_dist": 9.160000047359063e-07,
+                "skipgram": 25.287697374999993,
+                "decoder": 0.17286858299999608,
+                "total": 25.460579416
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            },
+            {
+              "seed": 43,
+              "val_auc": 0.7390943122811254,
+              "val_ap": 0.7974704379824247,
+              "test_auc": 0.7014369806094183,
+              "test_ap": 0.7658970420858031,
+              "train_seconds": 24.721370040999986,
+              "num_walks": 16635,
+              "num_pairs": 1608660,
+              "stage_times": {
+                "split": 2.4999999936881068e-06,
+                "adj": 2.919999957384789e-07,
+                "walk_gen": 5.420000093181443e-07,
+                "pair_build": 5.839999914769578e-07,
+                "neg_dist": 4.1699999542288424e-07,
+                "skipgram": 24.563010707999993,
+                "decoder": 0.1583499580000023,
+                "total": 24.721370040999986
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            },
+            {
+              "seed": 44,
+              "val_auc": 0.7284917280521677,
+              "val_ap": 0.8131093446476995,
+              "test_auc": 0.7146237303785781,
+              "test_ap": 0.7931062399765285,
+              "train_seconds": 23.417277250000012,
+              "num_walks": 16635,
+              "num_pairs": 1609740,
+              "stage_times": {
+                "split": 2.0840000161115313e-06,
+                "adj": 3.330000026835478e-07,
+                "walk_gen": 4.160000059982849e-07,
+                "pair_build": 3.330000026835478e-07,
+                "neg_dist": 2.919999815276242e-07,
+                "skipgram": 23.254509291000005,
+                "decoder": 0.16276008400001274,
+                "total": 23.417277250000012
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            }
+          ],
+          "aggregate": {
+            "val_auc_mean": 0.7357436702491649,
+            "val_auc_std": 0.005132822830653774,
+            "val_ap_mean": 0.8066217347781431,
+            "val_ap_std": 0.006656589289405884,
+            "test_auc_mean": 0.7141331948291784,
+            "test_auc_std": 0.010172070789558127,
+            "test_ap_mean": 0.7860545623761089,
+            "test_ap_std": 0.014466223808656302,
+            "train_seconds_mean": 24.533075569,
+            "train_seconds_std": 0.8447335049329177
+          }
+        },
+        {
+          "value": 128.0,
+          "config": {
+            "emb_dim": 128,
+            "walk_length": 20,
+            "num_walks_per_node": 5,
+            "p": 1.0,
+            "q": 1.0
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "val_auc": 0.6964279676367588,
+              "val_ap": 0.7818198539280193,
+              "test_auc": 0.6903999307479225,
+              "test_ap": 0.7836539141093787,
+              "train_seconds": 24.616064709,
+              "num_walks": 16635,
+              "num_pairs": 1623240,
+              "stage_times": {
+                "split": 1.8339999883210112e-06,
+                "adj": 2.910000205247343e-07,
+                "walk_gen": 7.49999998106432e-07,
+                "pair_build": 7.909999908406462e-07,
+                "neg_dist": 2.920000099493336e-07,
+                "skipgram": 24.424073666999988,
+                "decoder": 0.19198229200000583,
+                "total": 24.616064709
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            },
+            {
+              "seed": 43,
+              "val_auc": 0.7058326289095521,
+              "val_ap": 0.7233357157619837,
+              "test_auc": 0.6778479916897506,
+              "test_ap": 0.6908669893944557,
+              "train_seconds": 24.419229124999987,
+              "num_walks": 16635,
+              "num_pairs": 1608660,
+              "stage_times": {
+                "split": 1.8329999988964119e-06,
+                "adj": 3.330000026835478e-07,
+                "walk_gen": 5.830000020523585e-07,
+                "pair_build": 4.1699999542288424e-07,
+                "neg_dist": 3.339999921081471e-07,
+                "skipgram": 24.252861334000016,
+                "decoder": 0.16635883300000387,
+                "total": 24.419229124999987
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            },
+            {
+              "seed": 44,
+              "val_auc": 0.7166912208670451,
+              "val_ap": 0.7949579957709241,
+              "test_auc": 0.7124836488150201,
+              "test_ap": 0.7811676251582755,
+              "train_seconds": 24.784996791999987,
+              "num_walks": 16635,
+              "num_pairs": 1609740,
+              "stage_times": {
+                "split": 1.9590000022162712e-06,
+                "adj": 3.330000026835478e-07,
+                "walk_gen": 4.999999987376214e-07,
+                "pair_build": 3.3400002052985656e-07,
+                "neg_dist": 5.419999808964349e-07,
+                "skipgram": 24.598808415999997,
+                "decoder": 0.18618008400000008,
+                "total": 24.784996791999987
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            }
+          ],
+          "aggregate": {
+            "val_auc_mean": 0.7063172724711188,
+            "val_auc_std": 0.008279533698826367,
+            "val_ap_mean": 0.766704521820309,
+            "val_ap_std": 0.031131898935170946,
+            "test_auc_mean": 0.6935771904175644,
+            "test_auc_std": 0.014317318659140472,
+            "test_ap_mean": 0.7518961762207033,
+            "test_ap_std": 0.043166087319344196,
+            "train_seconds_mean": 24.606763541999992,
+            "train_seconds_std": 0.14946879347950254
+          }
+        }
+      ]
+    },
+    "walk_length": {
+      "x_values": [
+        20.0,
+        40.0
+      ],
+      "runs": [
+        {
+          "value": 20.0,
+          "config": {
+            "emb_dim": 64,
+            "walk_length": 20,
+            "num_walks_per_node": 5,
+            "p": 1.0,
+            "q": 1.0
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "val_auc": 0.739934790484241,
+              "val_ap": 0.8093537413551207,
+              "test_auc": 0.7261849799938442,
+              "test_ap": 0.7988257501249632,
+              "train_seconds": 25.99596137499998,
+              "num_walks": 16635,
+              "num_pairs": 1623240,
+              "stage_times": {
+                "split": 1.2499999968440534e-06,
+                "adj": 3.7500001326407073e-07,
+                "walk_gen": 6.669999947916949e-07,
+                "pair_build": 5.839999914769578e-07,
+                "neg_dist": 5.82999973630649e-07,
+                "skipgram": 25.832308167000008,
+                "decoder": 0.163644832999978,
+                "total": 25.99596137499998
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            },
+            {
+              "seed": 43,
+              "val_auc": 0.7390073662601135,
+              "val_ap": 0.7975142182516909,
+              "test_auc": 0.7012638504155124,
+              "test_ap": 0.7657393850912446,
+              "train_seconds": 23.894900500000006,
+              "num_walks": 16635,
+              "num_pairs": 1608660,
+              "stage_times": {
+                "split": 2.2500000227410055e-06,
+                "adj": 3.7500001326407073e-07,
+                "walk_gen": 6.250000410545908e-07,
+                "pair_build": 5.82999973630649e-07,
+                "neg_dist": 4.169999670011748e-07,
+                "skipgram": 23.736325249999993,
+                "decoder": 0.15856504200002064,
+                "total": 23.894900500000006
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            },
+            {
+              "seed": 44,
+              "val_auc": 0.7283806303586524,
+              "val_ap": 0.8130533534454139,
+              "test_auc": 0.7143640350877194,
+              "test_ap": 0.7929875426413652,
+              "train_seconds": 23.000704374999998,
+              "num_walks": 16635,
+              "num_pairs": 1609740,
+              "stage_times": {
+                "split": 2.04099995926299e-06,
+                "adj": 5.420000093181443e-07,
+                "walk_gen": 5.420000093181443e-07,
+                "pair_build": 7.080000159476185e-07,
+                "neg_dist": 5.420000093181443e-07,
+                "skipgram": 22.84287595799998,
+                "decoder": 0.157819040999982,
+                "total": 23.000704374999998
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            }
+          ],
+          "aggregate": {
+            "val_auc_mean": 0.7357742623676691,
+            "val_auc_std": 0.0052417792549502755,
+            "val_ap_mean": 0.8066404376840751,
+            "val_ap_std": 0.006627603551344027,
+            "test_auc_mean": 0.7139376218323586,
+            "test_auc_std": 0.010178475526431963,
+            "test_ap_mean": 0.7858508926191909,
+            "test_ap_std": 0.01441933234562468,
+            "train_seconds_mean": 24.297188749999993,
+            "train_seconds_std": 1.2554595443045975
+          }
+        },
+        {
+          "value": 40.0,
+          "config": {
+            "emb_dim": 64,
+            "walk_length": 40,
+            "num_walks_per_node": 5,
+            "p": 1.0,
+            "q": 1.0
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "val_auc": 0.7473493539427606,
+              "val_ap": 0.8003920231673133,
+              "test_auc": 0.7469413665743305,
+              "test_ap": 0.8195324367625256,
+              "train_seconds": 55.06545004100002,
+              "num_walks": 16635,
+              "num_pairs": 3426840,
+              "stage_times": {
+                "split": 1.9579999843699625e-06,
+                "adj": 4.169999670011748e-07,
+                "walk_gen": 5.410457667000003,
+                "pair_build": 0.898725249999984,
+                "neg_dist": 0.0562523329999749,
+                "skipgram": 48.533338207999975,
+                "decoder": 0.16666666700001542,
+                "total": 55.06545004100002
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            },
+            {
+              "seed": 43,
+              "val_auc": 0.7350754739765728,
+              "val_ap": 0.8114766446553652,
+              "test_auc": 0.7163983148661126,
+              "test_ap": 0.7885751612823226,
+              "train_seconds": 54.980102750000015,
+              "num_walks": 16635,
+              "num_pairs": 3396060,
+              "stage_times": {
+                "split": 2.0840000161115313e-06,
+                "adj": 3.7499995642065187e-07,
+                "walk_gen": 5.476748041999997,
+                "pair_build": 0.8930566660000068,
+                "neg_dist": 0.0557112089999805,
+                "skipgram": 48.39107141599999,
+                "decoder": 0.1635067079999999,
+                "total": 54.980102750000015
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            },
+            {
+              "seed": 44,
+              "val_auc": 0.7264774785653907,
+              "val_ap": 0.8126832968543634,
+              "test_auc": 0.7061595875654048,
+              "test_ap": 0.7883837169617204,
+              "train_seconds": 54.854646,
+              "num_walks": 16635,
+              "num_pairs": 3398340,
+              "stage_times": {
+                "split": 1.790999988315889e-06,
+                "adj": 3.330000026835478e-07,
+                "walk_gen": 5.373122082999998,
+                "pair_build": 0.8894584580000355,
+                "neg_dist": 0.05615508300002148,
+                "skipgram": 48.362337000000025,
+                "decoder": 0.1735637080000174,
+                "total": 54.854646
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            }
+          ],
+          "aggregate": {
+            "val_auc_mean": 0.7363007688282414,
+            "val_auc_std": 0.00856484310217294,
+            "val_ap_mean": 0.8081839882256805,
+            "val_ap_std": 0.005531729204353719,
+            "test_auc_mean": 0.7231664230019493,
+            "test_auc_std": 0.017323276067899677,
+            "test_ap_mean": 0.7988304383355228,
+            "test_ap_std": 0.014638732114626386,
+            "train_seconds_mean": 54.96673293033334,
+            "train_seconds_std": 0.08657809570525972
+          }
+        }
+      ]
+    },
+    "num_walks_per_node": {
+      "x_values": [
+        5.0,
+        10.0
+      ],
+      "runs": [
+        {
+          "value": 5.0,
+          "config": {
+            "emb_dim": 64,
+            "walk_length": 20,
+            "num_walks_per_node": 5,
+            "p": 1.0,
+            "q": 1.0
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "val_auc": 0.7389880449221108,
+              "val_ap": 0.809513307853343,
+              "test_auc": 0.7260551323484149,
+              "test_ap": 0.7994908416375667,
+              "train_seconds": 23.27851874999999,
+              "num_walks": 16635,
+              "num_pairs": 1623240,
+              "stage_times": {
+                "split": 1.2090000041098392e-06,
+                "adj": 2.9200003837104305e-07,
+                "walk_gen": 5.82999973630649e-07,
+                "pair_build": 4.5899997758169775e-07,
+                "neg_dist": 5.420000093181443e-07,
+                "skipgram": 23.109592916999986,
+                "decoder": 0.16891824999999017,
+                "total": 23.27851874999999
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            },
+            {
+              "seed": 43,
+              "val_auc": 0.7389155899046009,
+              "val_ap": 0.8023176895448401,
+              "test_auc": 0.7021535472453062,
+              "test_ap": 0.7708065599007383,
+              "train_seconds": 23.158568041000024,
+              "num_walks": 16635,
+              "num_pairs": 1608660,
+              "stage_times": {
+                "split": 1.9999999949504854e-06,
+                "adj": 4.580000450005173e-07,
+                "walk_gen": 5.840000198986672e-07,
+                "pair_build": 4.999999987376214e-07,
+                "neg_dist": 3.7500001326407073e-07,
+                "skipgram": 22.98454795799995,
+                "decoder": 0.1740116249999346,
+                "total": 23.158568041000024
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            },
+            {
+              "seed": 44,
+              "val_auc": 0.7284289337036589,
+              "val_ap": 0.8132521651707414,
+              "test_auc": 0.7147920514004309,
+              "test_ap": 0.7931691310545658,
+              "train_seconds": 23.123094542000104,
+              "num_walks": 16635,
+              "num_pairs": 1609740,
+              "stage_times": {
+                "split": 2.332999997634033e-06,
+                "adj": 3.74999899577233e-07,
+                "walk_gen": 5.82999973630649e-07,
+                "pair_build": 6.24999984211172e-07,
+                "neg_dist": 3.7500001326407073e-07,
+                "skipgram": 22.962684874999923,
+                "decoder": 0.16040058299995508,
+                "total": 23.123094542000104
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            }
+          ],
+          "aggregate": {
+            "val_auc_mean": 0.7354441895101235,
+            "val_auc_std": 0.004960623143315256,
+            "val_ap_mean": 0.8083610541896414,
+            "val_ap_std": 0.0045377274549046175,
+            "test_auc_mean": 0.7143335769980507,
+            "test_auc_std": 0.00976316518667709,
+            "test_ap_mean": 0.7878221775309568,
+            "test_ap_std": 0.012305539096335465,
+            "train_seconds_mean": 23.18672711100004,
+            "train_seconds_std": 0.06650248629711651
+          }
+        },
+        {
+          "value": 10.0,
+          "config": {
+            "emb_dim": 64,
+            "walk_length": 20,
+            "num_walks_per_node": 10,
+            "p": 1.0,
+            "q": 1.0
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "val_auc": 0.7344475304914866,
+              "val_ap": 0.80460101529746,
+              "test_auc": 0.7291281932902431,
+              "test_ap": 0.80643502555173,
+              "train_seconds": 52.50696212499997,
+              "num_walks": 33270,
+              "num_pairs": 3246480,
+              "stage_times": {
+                "split": 1.958999973794562e-06,
+                "adj": 2.919999815276242e-07,
+                "walk_gen": 5.316467333999981,
+                "pair_build": 0.8769777090000161,
+                "neg_dist": 0.056561208000061924,
+                "skipgram": 46.098754249999956,
+                "decoder": 0.15819166699998277,
+                "total": 52.50696212499997
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            },
+            {
+              "seed": 43,
+              "val_auc": 0.7492186933945175,
+              "val_ap": 0.8122316496807871,
+              "test_auc": 0.7133829639889198,
+              "test_ap": 0.7784083583706701,
+              "train_seconds": 51.33533933399997,
+              "num_walks": 33270,
+              "num_pairs": 3217320,
+              "stage_times": {
+                "split": 1.9999999949504854e-06,
+                "adj": 5.000000555810402e-07,
+                "walk_gen": 5.264718792000053,
+                "pair_build": 0.8679764170000226,
+                "neg_dist": 0.05598308399999041,
+                "skipgram": 44.98889370799998,
+                "decoder": 0.15775800000005802,
+                "total": 51.33533933399997
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            },
+            {
+              "seed": 44,
+              "val_auc": 0.7443545465523488,
+              "val_ap": 0.8219915755617916,
+              "test_auc": 0.7047985918744228,
+              "test_ap": 0.7862560620847262,
+              "train_seconds": 51.771009708000065,
+              "num_walks": 33270,
+              "num_pairs": 3219480,
+              "stage_times": {
+                "split": 2.0420000055310084e-06,
+                "adj": 4.159999207331566e-07,
+                "walk_gen": 5.253463125000053,
+                "pair_build": 0.8695634160000054,
+                "neg_dist": 0.05619358299998112,
+                "skipgram": 45.43281775000003,
+                "decoder": 0.1589619579999635,
+                "total": 51.771009708000065
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            }
+          ],
+          "aggregate": {
+            "val_auc_mean": 0.7426735901461177,
+            "val_auc_std": 0.00614632812914651,
+            "val_ap_mean": 0.8129414135133463,
+            "val_ap_std": 0.007117383419035592,
+            "test_auc_mean": 0.7157699163845286,
+            "test_auc_std": 0.010074903889280146,
+            "test_ap_mean": 0.7903664820023755,
+            "test_ap_std": 0.01180522997782564,
+            "train_seconds_mean": 51.87110372233334,
+            "train_seconds_std": 0.4835211818019087
+          }
+        }
+      ]
+    },
+    "p": {
+      "x_values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "runs": [
+        {
+          "value": 0.5,
+          "config": {
+            "emb_dim": 64,
+            "walk_length": 20,
+            "num_walks_per_node": 5,
+            "p": 0.5,
+            "q": 1.0
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "val_auc": 0.7493008090810289,
+              "val_ap": 0.8063287972252063,
+              "test_auc": 0.7159895352416128,
+              "test_ap": 0.7865912660956383,
+              "train_seconds": 26.066278375000024,
+              "num_walks": 16635,
+              "num_pairs": 1623240,
+              "stage_times": {
+                "split": 1.0410000186311663e-06,
+                "adj": 2.9099999210302485e-07,
+                "walk_gen": 2.6281380000000354,
+                "pair_build": 0.43670429200005856,
+                "neg_dist": 0.028319999999894208,
+                "skipgram": 22.817737667000074,
+                "decoder": 0.15537095900003806,
+                "total": 26.066278375000024
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            },
+            {
+              "seed": 43,
+              "val_auc": 0.7364231373022583,
+              "val_ap": 0.8047716635017985,
+              "test_auc": 0.6941078024007387,
+              "test_ap": 0.7669799058286959,
+              "train_seconds": 26.179310791000034,
+              "num_walks": 16635,
+              "num_pairs": 1608660,
+              "stage_times": {
+                "split": 2.375000008214556e-06,
+                "adj": 4.580000450005173e-07,
+                "walk_gen": 2.5989773329999935,
+                "pair_build": 0.43328045900000234,
+                "neg_dist": 0.02799783299997216,
+                "skipgram": 22.96399441699998,
+                "decoder": 0.15505141599999206,
+                "total": 26.179310791000034
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            },
+            {
+              "seed": 44,
+              "val_auc": 0.7226083806303587,
+              "val_ap": 0.8060631077710837,
+              "test_auc": 0.6937086411203448,
+              "test_ap": 0.785238994184235,
+              "train_seconds": 26.203480041000034,
+              "num_walks": 16635,
+              "num_pairs": 1609740,
+              "stage_times": {
+                "split": 2.2909999870535103e-06,
+                "adj": 3.7500001326407073e-07,
+                "walk_gen": 2.60102520800001,
+                "pair_build": 0.4335372919999827,
+                "neg_dist": 0.028031999999939217,
+                "skipgram": 22.986052167000025,
+                "decoder": 0.15482470799997827,
+                "total": 26.203480041000034
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            }
+          ],
+          "aggregate": {
+            "val_auc_mean": 0.7361107756712153,
+            "val_auc_std": 0.010899376480329752,
+            "val_ap_mean": 0.8057211894993629,
+            "val_ap_std": 0.0006801212816088538,
+            "test_auc_mean": 0.7012686595875653,
+            "test_auc_std": 0.010410506470176654,
+            "test_ap_mean": 0.7796033887028564,
+            "test_ap_std": 0.008943205977584719,
+            "train_seconds_mean": 26.149689735666698,
+            "train_seconds_std": 0.059800387276282285
+          }
+        },
+        {
+          "value": 1.0,
+          "config": {
+            "emb_dim": 64,
+            "walk_length": 20,
+            "num_walks_per_node": 5,
+            "p": 1.0,
+            "q": 1.0
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "val_auc": 0.7399879241637484,
+              "val_ap": 0.8103180253453317,
+              "test_auc": 0.7258435287780856,
+              "test_ap": 0.7994925299782195,
+              "train_seconds": 23.244709624999928,
+              "num_walks": 16635,
+              "num_pairs": 1623240,
+              "stage_times": {
+                "split": 1.83400004516443e-06,
+                "adj": 3.7500001326407073e-07,
+                "walk_gen": 8.33000058264588e-07,
+                "pair_build": 5.830000873174868e-07,
+                "neg_dist": 4.580000450005173e-07,
+                "skipgram": 23.082534458000055,
+                "decoder": 0.16216624999992746,
+                "total": 23.244709624999928
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            },
+            {
+              "seed": 43,
+              "val_auc": 0.7390170269291148,
+              "val_ap": 0.8023885408863671,
+              "test_auc": 0.7023362957833179,
+              "test_ap": 0.7710186305494846,
+              "train_seconds": 23.057058832999928,
+              "num_walks": 16635,
+              "num_pairs": 1608660,
+              "stage_times": {
+                "split": 2.2500000795844244e-06,
+                "adj": 4.1700002384459367e-07,
+                "walk_gen": 6.24999984211172e-07,
+                "pair_build": 4.999999418942025e-07,
+                "neg_dist": 4.1700002384459367e-07,
+                "skipgram": 22.89915466700006,
+                "decoder": 0.15789549999999508,
+                "total": 23.057058832999928
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            },
+            {
+              "seed": 44,
+              "val_auc": 0.7289651008332326,
+              "val_ap": 0.8136377082511979,
+              "test_auc": 0.7146573945829486,
+              "test_ap": 0.7929980419943188,
+              "train_seconds": 23.119363999999905,
+              "num_walks": 16635,
+              "num_pairs": 1609740,
+              "stage_times": {
+                "split": 2.125000037267455e-06,
+                "adj": 3.7500001326407073e-07,
+                "walk_gen": 4.1600003441999434e-07,
+                "pair_build": 6.24999984211172e-07,
+                "neg_dist": 4.1700002384459367e-07,
+                "skipgram": 22.962492625000095,
+                "decoder": 0.15686220800000683,
+                "total": 23.119363999999905
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            }
+          ],
+          "aggregate": {
+            "val_auc_mean": 0.7359900173086986,
+            "val_auc_std": 0.0049831548892583805,
+            "val_ap_mean": 0.8087814248276323,
+            "val_ap_std": 0.004719237047358318,
+            "test_auc_mean": 0.7142790730481173,
+            "test_auc_std": 0.00960051547766615,
+            "test_ap_mean": 0.7878364008406743,
+            "test_ap_std": 0.01218394139071794,
+            "train_seconds_mean": 23.14037748599992,
+            "train_seconds_std": 0.07803580323570027
+          }
+        },
+        {
+          "value": 2.0,
+          "config": {
+            "emb_dim": 64,
+            "walk_length": 20,
+            "num_walks_per_node": 5,
+            "p": 2.0,
+            "q": 1.0
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "val_auc": 0.744567081270378,
+              "val_ap": 0.8003072116866481,
+              "test_auc": 0.7394919590643275,
+              "test_ap": 0.8065560433922934,
+              "train_seconds": 26.41963204199999,
+              "num_walks": 16635,
+              "num_pairs": 1623240,
+              "stage_times": {
+                "split": 1.6249999816864147e-06,
+                "adj": 5.000000555810402e-07,
+                "walk_gen": 2.6216108749999876,
+                "pair_build": 0.43722666700000445,
+                "neg_dist": 0.02825891700001648,
+                "skipgram": 23.17664579199993,
+                "decoder": 0.15588258299999325,
+                "total": 26.41963204199999
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            },
+            {
+              "seed": 43,
+              "val_auc": 0.7470208911967153,
+              "val_ap": 0.8091026901718608,
+              "test_auc": 0.7095115804863035,
+              "test_ap": 0.7713585464408768,
+              "train_seconds": 26.136861709000073,
+              "num_walks": 16635,
+              "num_pairs": 1608660,
+              "stage_times": {
+                "split": 2.2080000690039014e-06,
+                "adj": 4.1699991015775595e-07,
+                "walk_gen": 2.602271999999971,
+                "pair_build": 0.43421775000001617,
+                "neg_dist": 0.02806662500006496,
+                "skipgram": 22.91231712499996,
+                "decoder": 0.15997970900002656,
+                "total": 26.136861709000073
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            },
+            {
+              "seed": 44,
+              "val_auc": 0.7357420601376645,
+              "val_ap": 0.8131582845172438,
+              "test_auc": 0.6942232225300091,
+              "test_ap": 0.780681649391041,
+              "train_seconds": 26.162687875000074,
+              "num_walks": 16635,
+              "num_pairs": 1609740,
+              "stage_times": {
+                "split": 2.332999997634033e-06,
+                "adj": 3.330000026835478e-07,
+                "walk_gen": 2.6008579589999954,
+                "pair_build": 0.4323312909999686,
+                "neg_dist": 0.028117083999973147,
+                "skipgram": 22.942583624999997,
+                "decoder": 0.15878924999992705,
+                "total": 26.162687875000074
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            }
+          ],
+          "aggregate": {
+            "val_auc_mean": 0.742443344201586,
+            "val_auc_std": 0.004843256608775635,
+            "val_ap_mean": 0.8075227287919176,
+            "val_ap_std": 0.00536406106700902,
+            "test_auc_mean": 0.7144089206935468,
+            "test_auc_std": 0.018802527891793243,
+            "test_ap_mean": 0.7861987464080703,
+            "test_ap_std": 0.014889475422430236,
+            "train_seconds_mean": 26.23972720866671,
+            "train_seconds_std": 0.12764810876016564
+          }
+        }
+      ]
+    },
+    "q": {
+      "x_values": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "runs": [
+        {
+          "value": 0.5,
+          "config": {
+            "emb_dim": 64,
+            "walk_length": 20,
+            "num_walks_per_node": 5,
+            "p": 1.0,
+            "q": 0.5
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "val_auc": 0.7611544499456588,
+              "val_ap": 0.8210460361447065,
+              "test_auc": 0.734851108033241,
+              "test_ap": 0.8069599874558995,
+              "train_seconds": 26.373366749999946,
+              "num_walks": 16635,
+              "num_pairs": 1623240,
+              "stage_times": {
+                "split": 1.207999957841821e-06,
+                "adj": 2.9099999210302485e-07,
+                "walk_gen": 2.626948167000023,
+                "pair_build": 0.437531374999935,
+                "neg_dist": 0.028549291999979687,
+                "skipgram": 23.12503845799995,
+                "decoder": 0.15529162500001803,
+                "total": 26.373366749999946
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            },
+            {
+              "seed": 43,
+              "val_auc": 0.7476633256853038,
+              "val_ap": 0.8086586454764582,
+              "test_auc": 0.7062653893505695,
+              "test_ap": 0.7603085042049508,
+              "train_seconds": 26.090127374999952,
+              "num_walks": 16635,
+              "num_pairs": 1608660,
+              "stage_times": {
+                "split": 1.916999963214039e-06,
+                "adj": 4.589999207382789e-07,
+                "walk_gen": 2.605992624999999,
+                "pair_build": 0.43431329099996674,
+                "neg_dist": 0.028026791999991474,
+                "skipgram": 22.86522662499999,
+                "decoder": 0.15655945799994697,
+                "total": 26.090127374999952
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            },
+            {
+              "seed": 44,
+              "val_auc": 0.7274097331240188,
+              "val_ap": 0.8042857945420789,
+              "test_auc": 0.6959545244690675,
+              "test_ap": 0.7729787167114557,
+              "train_seconds": 26.17071616599992,
+              "num_walks": 16635,
+              "num_pairs": 1609740,
+              "stage_times": {
+                "split": 2.083000026686932e-06,
+                "adj": 4.1700002384459367e-07,
+                "walk_gen": 2.5965831249999383,
+                "pair_build": 0.43553283300002477,
+                "neg_dist": 0.02801729099996919,
+                "skipgram": 22.956522791999987,
+                "decoder": 0.15405137499999455,
+                "total": 26.17071616599992
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            }
+          ],
+          "aggregate": {
+            "val_auc_mean": 0.7454091695849939,
+            "val_auc_std": 0.013868126360749978,
+            "val_ap_mean": 0.8113301587210812,
+            "val_ap_std": 0.007098317261002038,
+            "test_auc_mean": 0.7123570072842927,
+            "test_auc_std": 0.0164533058487553,
+            "test_ap_mean": 0.7800824027907686,
+            "test_ap_std": 0.01969664928041409,
+            "train_seconds_mean": 26.211403430333274,
+            "train_seconds_std": 0.11915739170468566
+          }
+        },
+        {
+          "value": 1.0,
+          "config": {
+            "emb_dim": 64,
+            "walk_length": 20,
+            "num_walks_per_node": 5,
+            "p": 1.0,
+            "q": 1.0
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "val_auc": 0.7396739524212053,
+              "val_ap": 0.8095397953493528,
+              "test_auc": 0.7258050554016622,
+              "test_ap": 0.7989197071166549,
+              "train_seconds": 23.333131583000068,
+              "num_walks": 16635,
+              "num_pairs": 1623240,
+              "stage_times": {
+                "split": 1.8750000663203537e-06,
+                "adj": 4.1600003441999434e-07,
+                "walk_gen": 5.840000767420861e-07,
+                "pair_build": 6.669999947916949e-07,
+                "neg_dist": 4.1700002384459367e-07,
+                "skipgram": 23.17435966700009,
+                "decoder": 0.15876304099992922,
+                "total": 23.333131583000068
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            },
+            {
+              "seed": 43,
+              "val_auc": 0.7390121965946141,
+              "val_ap": 0.7975222477773658,
+              "test_auc": 0.7013936980609419,
+              "test_ap": 0.7658928749005016,
+              "train_seconds": 23.08143866699993,
+              "num_walks": 16635,
+              "num_pairs": 1608660,
+              "stage_times": {
+                "split": 1.8339999314775923e-06,
+                "adj": 4.5900014811195433e-07,
+                "walk_gen": 6.669999947916949e-07,
+                "pair_build": 5.409999630501261e-07,
+                "neg_dist": 4.1600014810683206e-07,
+                "skipgram": 22.928622874999974,
+                "decoder": 0.15280679200009217,
+                "total": 23.08143866699993
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            },
+            {
+              "seed": 44,
+              "val_auc": 0.7284748218814153,
+              "val_ap": 0.813190952003918,
+              "test_auc": 0.7147487688519545,
+              "test_ap": 0.7932583178492957,
+              "train_seconds": 23.085922374999882,
+              "num_walks": 16635,
+              "num_pairs": 1609740,
+              "stage_times": {
+                "split": 1.9999999949504854e-06,
+                "adj": 3.7500012695090845e-07,
+                "walk_gen": 4.999999418942025e-07,
+                "pair_build": 4.1600014810683206e-07,
+                "neg_dist": 4.1600014810683206e-07,
+                "skipgram": 22.92346462500018,
+                "decoder": 0.1624488330000986,
+                "total": 23.085922374999882
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": true,
+                "pairs": true,
+                "neg_dist": true
+              }
+            }
+          ],
+          "aggregate": {
+            "val_auc_mean": 0.7357203236324116,
+            "val_auc_std": 0.005130461441967583,
+            "val_ap_mean": 0.8067509983768789,
+            "val_ap_std": 0.006693783904989942,
+            "test_auc_mean": 0.7139825074381863,
+            "test_auc_std": 0.009980613181555447,
+            "test_ap_mean": 0.7860236332888174,
+            "test_ap_std": 0.01442101261067111,
+            "train_seconds_mean": 23.16683087499996,
+            "train_seconds_std": 0.11760660418066125
+          }
+        },
+        {
+          "value": 2.0,
+          "config": {
+            "emb_dim": 64,
+            "walk_length": 20,
+            "num_walks_per_node": 5,
+            "p": 1.0,
+            "q": 2.0
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "val_auc": 0.7323173529766936,
+              "val_ap": 0.7878683626776408,
+              "test_auc": 0.7201879424438289,
+              "test_ap": 0.7835744731118397,
+              "train_seconds": 26.35699716599993,
+              "num_walks": 16635,
+              "num_pairs": 1623240,
+              "stage_times": {
+                "split": 1.916000201163115e-06,
+                "adj": 4.5799993131367955e-07,
+                "walk_gen": 2.6543380409998463,
+                "pair_build": 0.4382932080000046,
+                "neg_dist": 0.02834166700017704,
+                "skipgram": 23.080867833999946,
+                "decoder": 0.15514758400013307,
+                "total": 26.35699716599993
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            },
+            {
+              "seed": 43,
+              "val_auc": 0.7321386306001689,
+              "val_ap": 0.7897768482392981,
+              "test_auc": 0.6982388811942136,
+              "test_ap": 0.7610586207804552,
+              "train_seconds": 26.16858937500001,
+              "num_walks": 16635,
+              "num_pairs": 1608660,
+              "stage_times": {
+                "split": 2.125000037267455e-06,
+                "adj": 4.589999207382789e-07,
+                "walk_gen": 2.5968290839998645,
+                "pair_build": 0.4343538330001593,
+                "neg_dist": 0.02846204200000102,
+                "skipgram": 22.945536917000027,
+                "decoder": 0.1633984169998257,
+                "total": 26.16858937500001
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            },
+            {
+              "seed": 44,
+              "val_auc": 0.7248061828281609,
+              "val_ap": 0.807066797026877,
+              "test_auc": 0.6977916281932903,
+              "test_ap": 0.7802784277788571,
+              "train_seconds": 26.18696987499993,
+              "num_walks": 16635,
+              "num_pairs": 1609740,
+              "stage_times": {
+                "split": 2.125000037267455e-06,
+                "adj": 3.330001163703855e-07,
+                "walk_gen": 2.6005098749999433,
+                "pair_build": 0.4352470420001282,
+                "neg_dist": 0.028103542000053494,
+                "skipgram": 22.96695550000004,
+                "decoder": 0.15614541600007215,
+                "total": 26.18696987499993
+              },
+              "cache_hits": {
+                "split": true,
+                "adj": true,
+                "walks": false,
+                "pairs": false,
+                "neg_dist": false
+              }
+            }
+          ],
+          "aggregate": {
+            "val_auc_mean": 0.7297540554683412,
+            "val_auc_std": 0.0034994350181661187,
+            "val_ap_mean": 0.7949040026479386,
+            "val_ap_std": 0.008635614419870569,
+            "test_auc_mean": 0.7054061506104442,
+            "test_auc_std": 0.01045389994741502,
+            "test_ap_mean": 0.7749705072237174,
+            "test_ap_std": 0.009928793717162066,
+            "train_seconds_mean": 26.23751880533329,
+            "train_seconds_std": 0.08481654593199854
+          }
+        }
+      ]
+    }
+  },
+  "plots": [
+    "analysis_outputs/partC_plots/sweep_emb_dim_perf.png",
+    "analysis_outputs/partC_plots/sweep_emb_dim_cost.png",
+    "analysis_outputs/partC_plots/sweep_walk_length_perf.png",
+    "analysis_outputs/partC_plots/sweep_walk_length_cost.png",
+    "analysis_outputs/partC_plots/sweep_num_walks_perf.png",
+    "analysis_outputs/partC_plots/sweep_num_walks_cost.png",
+    "analysis_outputs/partC_plots/sweep_p_perf.png",
+    "analysis_outputs/partC_plots/sweep_p_cost.png",
+    "analysis_outputs/partC_plots/sweep_q_perf.png",
+    "analysis_outputs/partC_plots/sweep_q_cost.png"
+  ],
+  "insights": {
+    "node2vec_vs_gnn_delta": {
+      "test_auc_delta": -0.04228063763209189,
+      "test_ap_delta": 0.01944622480169156,
+      "runtime_ratio_node2vec_over_gnn": 6.076742385340333
+    },
+    "most_sensitive_hyperparameter_by_auc_spread": {
+      "name": "embedding_dim",
+      "auc_spread": 0.02055600441161398,
+      "all_spreads": {
+        "embedding_dim": 0.02055600441161398,
+        "walk_length": 0.009228801169590684,
+        "num_walks_per_node": 0.001436339386477914,
+        "p": 0.013140261105981432,
+        "q": 0.008576356827742049
+      }
+    },
+    "best_node2vec_config": {
+      "source": "sweep_walk_length",
+      "sweep_value": 40.0,
+      "emb_dim": 64,
+      "walk_length": 40,
+      "num_walks_per_node": 5,
+      "p": 1.0,
+      "q": 1.0,
+      "test_auc_mean": 0.7231664230019493,
+      "test_ap_mean": 0.7988304383355228,
+      "train_seconds_mean": 54.96673293033334
+    }
+  },
+  "validations": {
+    "metric_range_checks": "passed",
+    "seed_and_split_parity": "passed",
+    "plot_outputs_non_empty": "passed",
+    "csv_json_per_seed_and_aggregate": "passed",
+    "num_plots": 10
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "setup": {
+    "device": "cpu",
+    "seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "methods": {
+    "baseline_gcn": {
+      "config": {
+        "name": "baseline_gcn",
+        "encoder_type": "gcn",
+        "hidden_dim": 64,
+        "emb_dim": 64,
+        "decoder_hidden_dim": 64,
+        "lr": 0.01,
+        "weight_decay": 0.0005,
+        "epochs": 200,
+        "dropout": 0.0,
+        "edge_dropout": 0.0,
+        "gat_heads": 4
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "val_auc": 0.765593527351769,
+          "val_ap": 0.7781996128156271,
+          "test_auc": 0.7493940443213296,
+          "test_ap": 0.7735656235945462,
+          "train_seconds": 3.8002211250000073
+        },
+        {
+          "seed": 43,
+          "val_auc": 0.7608308175341143,
+          "val_ap": 0.7680056997951489,
+          "test_auc": 0.7567568867343798,
+          "test_ap": 0.7765476783112458,
+          "train_seconds": 3.800635666999824
+        },
+        {
+          "seed": 44,
+          "val_auc": 0.7434561043352252,
+          "val_ap": 0.7456479712787412,
+          "test_auc": 0.7598924669128961,
+          "test_ap": 0.7465898124237472,
+          "train_seconds": 4.070420999999897
+        }
+      ],
+      "aggregate": {
+        "val_auc": {
+          "mean": 0.7566268164070363,
+          "std": 0.009513905386703046
+        },
+        "val_ap": {
+          "mean": 0.763951094629839,
+          "std": 0.013594906128679165
+        },
+        "test_auc": {
+          "mean": 0.7553477993228684,
+          "std": 0.004400254896233344
+        },
+        "test_ap": {
+          "mean": 0.765567704776513,
+          "std": 0.013474505833813821
+        },
+        "train_seconds": {
+          "mean": 3.890425930666576,
+          "std": 0.127275846620631
+        }
+      }
+    },
+    "gcn_dropout": {
+      "config": {
+        "name": "gcn_dropout",
+        "encoder_type": "gcn",
+        "hidden_dim": 64,
+        "emb_dim": 64,
+        "decoder_hidden_dim": 64,
+        "lr": 0.01,
+        "weight_decay": 0.0005,
+        "epochs": 200,
+        "dropout": 0.3,
+        "edge_dropout": 0.1,
+        "gat_heads": 4
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "val_auc": 0.818021978021978,
+          "val_ap": 0.83632828989955,
+          "test_auc": 0.79821675900277,
+          "test_ap": 0.8133696201640646,
+          "train_seconds": 3.9036456670000916
+        },
+        {
+          "seed": 43,
+          "val_auc": 0.8291897113875135,
+          "val_ap": 0.8451496817311868,
+          "test_auc": 0.8190428785780239,
+          "test_ap": 0.8288171637084979,
+          "train_seconds": 3.759009542000058
+        },
+        {
+          "seed": 44,
+          "val_auc": 0.8030914140804251,
+          "val_ap": 0.815696370845351,
+          "test_auc": 0.8094846491228069,
+          "test_ap": 0.821137210144876,
+          "train_seconds": 3.7026804170000105
+        }
+      ],
+      "aggregate": {
+        "val_auc": {
+          "mean": 0.8167677011633055,
+          "std": 0.01069143546367671
+        },
+        "val_ap": {
+          "mean": 0.8323914474920292,
+          "std": 0.012342296562111494
+        },
+        "test_auc": {
+          "mean": 0.8089147622345335,
+          "std": 0.00851177194399079
+        },
+        "test_ap": {
+          "mean": 0.8211079980058128,
+          "std": 0.006306467072304563
+        },
+        "train_seconds": {
+          "mean": 3.78844520866672,
+          "std": 0.08464278579608112
+        }
+      }
+    },
+    "graphsage_dropout": {
+      "config": {
+        "name": "graphsage_dropout",
+        "encoder_type": "sage",
+        "hidden_dim": 64,
+        "emb_dim": 64,
+        "decoder_hidden_dim": 64,
+        "lr": 0.005,
+        "weight_decay": 0.0005,
+        "epochs": 200,
+        "dropout": 0.3,
+        "edge_dropout": 0.1,
+        "gat_heads": 4
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "val_auc": 0.7582586644125104,
+          "val_ap": 0.7561729298690647,
+          "test_auc": 0.7364814173591874,
+          "test_ap": 0.7306026015434267,
+          "train_seconds": 9.59335262500008
+        },
+        {
+          "seed": 43,
+          "val_auc": 0.7552855935273518,
+          "val_ap": 0.767579148452858,
+          "test_auc": 0.7417306286549707,
+          "test_ap": 0.739756622294929,
+          "train_seconds": 9.668890917000226
+        },
+        {
+          "seed": 44,
+          "val_auc": 0.7479459002535926,
+          "val_ap": 0.7595213938073222,
+          "test_auc": 0.7575095221606649,
+          "test_ap": 0.7599485484576699,
+          "train_seconds": 9.581211290999818
+        }
+      ],
+      "aggregate": {
+        "val_auc": {
+          "mean": 0.7538300527311517,
+          "std": 0.004334145467979985
+        },
+        "val_ap": {
+          "mean": 0.761091157376415,
+          "std": 0.004787036232886771
+        },
+        "test_auc": {
+          "mean": 0.745240522724941,
+          "std": 0.008936248846590686
+        },
+        "test_ap": {
+          "mean": 0.7434359240986752,
+          "std": 0.012259665476558552
+        },
+        "train_seconds": {
+          "mean": 9.614484944333375,
+          "std": 0.038788833394815564
+        }
+      }
+    },
+    "gat_multihead": {
+      "config": {
+        "name": "gat_multihead",
+        "encoder_type": "gat",
+        "hidden_dim": 16,
+        "emb_dim": 64,
+        "decoder_hidden_dim": 64,
+        "lr": 0.005,
+        "weight_decay": 0.0005,
+        "epochs": 200,
+        "dropout": 0.4,
+        "edge_dropout": 0.0,
+        "gat_heads": 4
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "val_auc": 0.8908199492814879,
+          "val_ap": 0.9011739946616687,
+          "test_auc": 0.8666464681440443,
+          "test_ap": 0.8788991246815514,
+          "train_seconds": 12.61267395799996
+        },
+        {
+          "seed": 43,
+          "val_auc": 0.8846612727931409,
+          "val_ap": 0.8935235120034433,
+          "test_auc": 0.8692434210526316,
+          "test_ap": 0.8820119684968352,
+          "train_seconds": 12.52327566699978
+        },
+        {
+          "seed": 44,
+          "val_auc": 0.8550754739765729,
+          "val_ap": 0.8633023637497865,
+          "test_auc": 0.8655115035395506,
+          "test_ap": 0.8759355666872344,
+          "train_seconds": 12.488330790999953
+        }
+      ],
+      "aggregate": {
+        "val_auc": {
+          "mean": 0.8768522320170673,
+          "std": 0.015602408298885678
+        },
+        "val_ap": {
+          "mean": 0.8859999568049662,
+          "std": 0.01635069864154345
+        },
+        "test_auc": {
+          "mean": 0.8671337975787422,
+          "std": 0.0015620327705807733
+        },
+        "test_ap": {
+          "mean": 0.8789488866218736,
+          "std": 0.0024809301919452706
+        },
+        "train_seconds": {
+          "mean": 12.54142680533323,
+          "std": 0.052360313609946495
+        }
+      }
+    }
+  },
+  "improvements_vs_baseline": {
+    "gcn_dropout": {
+      "delta_test_auc": 0.05356696291166507,
+      "delta_test_ap": 0.055540293229299764,
+      "runtime_ratio_vs_baseline": 0.9737867462798906
+    },
+    "graphsage_dropout": {
+      "delta_test_auc": -0.010107276597927428,
+      "delta_test_ap": -0.02213178067783783,
+      "runtime_ratio_vs_baseline": 2.471319365971338
+    },
+    "gat_multihead": {
+      "delta_test_auc": 0.11178599825587376,
+      "delta_test_ap": 0.11338118184536061,
+      "runtime_ratio_vs_baseline": 3.2236642025425772
+    }
+  },
+  "ranking_by_test_auc": [
+    "gat_multihead",
+    "gcn_dropout",
+    "baseline_gcn",
+    "graphsage_dropout"
+  ]
+}
