@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{amsmath}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue
+}
+
+\title{Graph Neural Networks for Stock Prediction\\A Simple Research Report}
+\author{Graph ML Project}
+\date{March 13, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+This project studies whether graph neural networks improve short-horizon stock prediction relative to strong temporal-only baselines. The target is next-day return for each stock on each trading day. Model outputs are evaluated both as forecasts and as trading signals through a fixed daily portfolio rule.
+
+\section{Data and Task}
+\subsection{Prediction Setting}
+For each stock \(i\) and date \(t\), the model observes a lookback window of daily features and predicts the next-day return at \(t+1\). The resulting scores are converted into a daily top-\(k\) portfolio.
+
+\subsection{Datasets}
+We used three market settings:
+\begin{itemize}[leftmargin=1.2em]
+  \item US parity data: \texttt{US\_NASDAQ} and \texttt{US\_NYSE}
+  \item India broad-market data: \texttt{IN\_NSE} across multiple historical windows
+  \item India Nifty500 constituent data: cleaned plan-ladder dataset
+\end{itemize}
+
+\subsection{Chronological Evaluation}
+All evaluation uses chronological splits rather than random splits:
+\begin{itemize}[leftmargin=1.2em]
+  \item train: past data used to fit model parameters
+  \item valid: later data used for model selection and tuning
+  \item test: final unseen period used for backtesting
+\end{itemize}
+This keeps the protocol aligned with deployment and avoids look-ahead leakage.
+
+\section{Method}
+\subsection{Architecture Overview}
+Each stock is represented by a sequence of daily feature vectors over a fixed lookback window. A temporal encoder maps this sequence to a stock embedding, and graph message passing allows that embedding to incorporate information from related stocks. A prediction head then outputs:
+\begin{itemize}[leftmargin=1.2em]
+  \item \(\mu\): expected next-day return
+  \item \(\sigma\): predicted uncertainty scale
+\end{itemize}
+
+\noindent
+This basic pipeline was instantiated in several model families:
+\begin{itemize}[leftmargin=1.2em]
+  \item \texttt{no\_graph\_temporal}: temporal encoder only
+  \item \texttt{static\_graph\_sage}: temporal embedding first, then graph propagation on a static stock graph
+  \item \texttt{rtgcn\_static}: graph propagation at each lookback step before temporal aggregation
+  \item learned sparse-memory variants: follow-up models with learned adjacency, memory, and factor-node extensions
+\end{itemize}
+
+\subsection{Temporal Encoder}
+The codebase supports \texttt{TCN}, \texttt{GRU}, and \texttt{Transformer} encoders. Most of the stronger runs in this phase used the TCN encoder because it was fast, stable, and easy to compare across many ablations.
+
+\subsection{Input Representation and Feature Engineering}
+The input to the temporal encoder is a compact 5-dimensional daily feature vector for each stock:
+\begin{itemize}[leftmargin=1.2em]
+  \item \texttt{close\_adj}
+  \item \texttt{close\_rel\_ma\_5}
+  \item \texttt{close\_rel\_ma\_10}
+  \item \texttt{close\_rel\_ma\_20}
+  \item \texttt{close\_rel\_ma\_30}
+\end{itemize}
+
+\noindent
+These features define the node inputs from which embeddings are built. \texttt{close\_adj} keeps the current adjusted close in the representation, while \texttt{close\_rel\_ma\_k} measures the deviation of price from a \(k\)-day moving-average trend. This gave a small, interpretable input space while still encoding short- and medium-horizon price structure.
+
+\subsection{Graph Construction}
+The main graph used in this phase was a static correlation graph built only from the training window:
+\begin{itemize}[leftmargin=1.2em]
+  \item compute return correlations on training data only,
+  \item remove weak edges,
+  \item keep top-\(k\) neighbors when required,
+  \item normalize the adjacency before message passing
+\end{itemize}
+This design was intentionally simple. The first question was whether graph structure helps at all before introducing learned or dynamic graphs.
+
+\subsection{Loss and Trading Rule}
+Training combined a heteroskedastic Gaussian negative log-likelihood with a pairwise ranking term and optional graph regularizers:
+\[
+\mathcal{L}
+=
+\mathcal{L}_{\text{NLL}}
+\;+\;
+\lambda_{\text{rank}}\mathcal{L}_{\text{rank}}
+\;+\;
+\lambda_{\text{reg}}\mathcal{L}_{\text{graph}}.
+\]
+The heteroskedastic head predicts both \(\mu\) and \(\sigma\). At backtest time, the portfolio score is based on confidence, using \(\mu/\sigma\) together with top-\(k\) selection.
+
+\section{Experimental Protocol}
+\subsection{Model Comparison Strategy}
+The experiments were designed as a model ladder rather than a single final run:
+\begin{enumerate}
+  \item \texttt{no\_graph\_temporal}
+  \item \texttt{static\_graph\_sage}
+  \item \texttt{rtgcn\_static}
+  \item \texttt{learned\_sparse\_topk\_memory}
+  \item \texttt{edge\_predictor\_topk\_memory}
+  \item \texttt{learned\_sparse\_topk\_memory\_factors}
+\end{enumerate}
+This ordering was used to answer increasingly specific questions: whether graph information helps, whether a static graph is enough, and whether learned or more complex graph mechanisms improve on that baseline.
+
+\subsection{Backtest Rule and Metrics}
+The backtest uses daily top-\(k\) equal-weight selection:
+\begin{itemize}[leftmargin=1.2em]
+  \item rank stocks by model score,
+  \item apply confidence gating using \(\mu/\sigma\),
+  \item select up to 5 names,
+  \item evaluate one-day-ahead realized returns
+\end{itemize}
+
+\noindent
+We report annualized IRR, Sharpe ratio, MSE, IC/ICIR, directional accuracy, turnover, and edge density. MSE measures predictive fit, while IRR and Sharpe measure whether the ranking signal is useful for portfolio construction.
+
+\section{Results}
+\subsection{US Exploratory Comparison}
+The earlier exploratory multi-market run initially suggested that \texttt{static\_graph\_sage} was the strongest paradigm:
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Paradigm & IRR mean & IRR std & Sharpe mean & Sharpe std \\
+\midrule
+\texttt{static\_graph\_sage} & 0.6301 & 0.3694 & 1.5951 & 0.2163 \\
+\texttt{edge\_predictor\_topk\_memory} & 0.5128 & 0.4654 & 1.3485 & 0.5328 \\
+\texttt{no\_graph\_temporal} & 0.3572 & 0.2349 & 1.3324 & 0.3841 \\
+\texttt{learned\_sparse\_topk\_memory\_factors} & 0.3241 & 0.2600 & 1.2005 & 0.5213 \\
+\texttt{learned\_sparse\_topk\_memory} & 0.3311 & 0.3030 & 1.1298 & 0.4257 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{US Confirmatory Comparison}
+The larger confirmatory v3 protocol changed the conclusion:
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Paradigm & IRR mean & IRR std & Sharpe mean & Sharpe std \\
+\midrule
+\texttt{no\_graph\_temporal} & 0.3759 & 0.3876 & 1.0583 & 0.5379 \\
+\texttt{rtgcn\_static} & 0.4361 & 0.3206 & 1.4798 & 0.5690 \\
+\texttt{static\_graph\_sage} & 0.3722 & 0.2315 & 1.2569 & 0.3554 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{What We Learned from Graph Construction}
+The first technical finding was that a simple static correlation graph was already useful. In the exploratory run, \texttt{static\_graph\_sage} achieved the best mean IRR and Sharpe, which showed that a fixed graph built from training-period return correlations can add cross-sectional signal.
+
+\noindent
+The stronger finding came from the confirmatory ablation. In \texttt{static\_graph\_sage}, temporal features are computed first and graph propagation is applied afterward. In \texttt{rtgcn\_static}, graph propagation is applied at each lookback step before temporal aggregation. Both models use the same underlying static graph, but they impose different inductive biases. Under the stronger protocol, graph-before-temporal ordering performed better than temporal-first graph propagation.
+
+\noindent
+Against the no-graph baseline, the RT-GCN ablation achieved one-sided \(p=0.0177\). The positive slice-mean Sharpe delta (\(+0.4215\), one-sided \(p=0.0222\)) showed that the improvement was not driven by only a small number of evaluation slices.
+
+\begin{center}
+\small
+\begin{tabular}{p{2.5cm} p{3.2cm} r r p{2.0cm}}
+\toprule
+Experiment & Model / comparison & IRR mean & Sharpe mean & \(p\)-value \\
+\midrule
+US exploratory v2 & \texttt{static\_graph\_sage} & 0.6301 & 1.5951 & --- \\
+US confirmatory v3 & \texttt{no\_graph\_temporal} & 0.3759 & 1.0583 & baseline \\
+US confirmatory v3 & \texttt{static\_graph\_sage} & 0.3722 & 1.2569 & --- \\
+US confirmatory v3 & \texttt{rtgcn\_static} & 0.4361 & 1.4798 & \(0.0177\) vs baseline \\
+\bottomrule
+\end{tabular}
+\normalsize
+\end{center}
+
+\subsection{Backtests Across Time Periods}
+The India experiments were used as a robustness check across distinct historical windows:
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Period & Test slice & Model IRR (\(\mu \pm \sigma\)) & Model Sharpe (\(\mu \pm \sigma\)) & Model MSE (\(\mu \pm \sigma\)) & Market IRR / Sharpe \\
+\midrule
+2015--2019 & 2019-01-01 to 2019-12-31 & \(0.648 \pm 0.834\) & \(1.112 \pm 1.243\) & \(0.000836 \pm 0.000031\) & \(0.078 / 0.615\) \\
+2020--2024 & 2024-01-01 to 2024-12-31 & \(1.323 \pm 0.675\) & \(2.418 \pm 0.507\) & \(0.001557 \pm 0.000023\) & \(0.181 / 1.169\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+These results show that performance is regime-dependent. The 2015--2019 window was less stable, while 2020--2024 was materially stronger under the same broad setup.
+
+\subsection{Engineering Result: MPS Stability}
+Moving the training runs to Apple MPS exposed numerical instability in the heteroskedastic head. The failure mode was poor calibration of \(\sigma\), which then affected the Gaussian NLL and the confidence score used in trading. To stabilize this, we introduced bounded uncertainty outputs, safer NLL handling, skipping of non-finite optimization steps, and an MPS-safe preset with lower learning rate and a simpler schedule. This improved training reliability, although it did not by itself guarantee better Sharpe or IRR.
+
+\section{Discussion}
+Three conclusions are defensible from the current phase of the project. First, graph structure can improve stock prediction, but simple static graphs are already informative enough to matter. Second, the ordering of graph and temporal computation is critical: graph-before-temporal RT-GCN was stronger than temporal-first GraphSAGE under the confirmatory protocol. Third, engineering stability matters because an unstable training setup can obscure the real modeling comparison.
+
+\noindent
+The work also has clear limits. Results remain regime-dependent, the ranking signal is still modest in IC/ICIR terms, and some backtests are sensitive to training configuration. The strongest current claim is therefore not that the final system is solved, but that RT-GCN-style graph-before-temporal modeling is the most promising direction among the tested graph architectures.
+
+\section{Conclusion}
+This project built a controlled pipeline for graph-based stock prediction, from compact node features and static stock graphs to heteroskedastic training and chronological backtesting. The main empirical result is that the best confirmatory evidence supports graph-before-temporal modeling, not the original temporal-first GraphSAGE hypothesis.
+
+\noindent
+The next defensible step is to run more locked chronological folds for the strongest RT-GCN family, add transaction-cost sensitivity, and compare follow-up RT-GCN variants under exactly matched data snapshots.
+
+\end{document}
